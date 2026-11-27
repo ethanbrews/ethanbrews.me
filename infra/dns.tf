@@ -109,7 +109,7 @@ resource "cloudflare_record" "mxroute_witcher_relay" {
 resource "cloudflare_record" "mxroute_webmail" {
     zone_id  = "${var.zone_id}"
     name     = "webmail.ethanbrews.me"
-    content  = "witcher.mxrouting.net"
+    content  = "webmail-connect.mxroute.com"
     comment  = "MX Route WebMail"
     type     = "CNAME"
     proxied  = false
