@@ -106,6 +106,16 @@ resource "cloudflare_record" "mxroute_witcher_relay" {
     priority = 20
 }
 
+resource "cloudflare_record" "mxroute_webmail" {
+    zone_id  = "${var.zone_id}"
+    name     = "webmail.ethanbrews.me"
+    content  = "witcher.mxrouting.net"
+    comment  = "MX Route WebMail"
+    type     = "CNAME"
+    proxied  = false
+    ttl      = 1
+}
+
 resource "cloudflare_record" "mxroute_verify" {
     zone_id = "${var.zone_id}"
     name    = "_da-verify-0a4c2b0ff462e427fd6f227c5e5f9151"
