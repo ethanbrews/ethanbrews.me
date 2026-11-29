@@ -84,6 +84,16 @@ resource "cloudflare_record" "mail" {
   ttl     = 1
 }
 
+resource "cloudflare_record" "caldav" {
+  zone_id = "${var.zone_id}"
+  name    = "dav"
+  content = "vps.ethanbrews.me"
+  comment = "My calDAV"
+  type    = "CNAME"
+  proxied = true
+  ttl     = 1
+}
+
 resource "cloudflare_record" "mxroute_witcher" {
     zone_id  = "${var.zone_id}"
     name     = "ethanbrews.me"
