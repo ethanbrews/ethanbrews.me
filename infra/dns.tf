@@ -183,9 +183,9 @@ resource "cloudflare_record" "smtp2go_dkim" {
 resource "cloudflare_record" "minecraft" {
     zone_id = "${var.zone_id}"
     name    = "mc.ethanbrews.me"
-    content = "80.1.93.185"
+    content = "home.dyason.com"
     comment = "Main minecraft server"
-    type    = "A"
+    type    = "CNAME"
     proxied = false
     ttl     = 1
 }
