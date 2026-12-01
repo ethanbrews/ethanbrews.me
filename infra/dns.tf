@@ -1,6 +1,6 @@
 // Website (Hosted using pages configuration)
 
-resource "cloudflare_record" "www" {
+resource "cloudflare_dns_record" "www" {
     zone_id = "${var.zone_id}"
     name    = "www"
     content = "ethanbrews.me"
@@ -12,7 +12,7 @@ resource "cloudflare_record" "www" {
 
 // VPS
 
-resource "cloudflare_record" "vps_ipv4" {
+resource "cloudflare_dns_record" "vps_ipv4" {
   zone_id = "${var.zone_id}"
   name    = "vps"
   content = "188.34.200.221"
@@ -22,7 +22,7 @@ resource "cloudflare_record" "vps_ipv4" {
   ttl     = 1
 }
 
-resource "cloudflare_record" "vps_ipv6" {
+resource "cloudflare_dns_record" "vps_ipv6" {
   zone_id = "${var.zone_id}"
   name    = "vps"
   content = "2a01:4f8:1c1a:a0ba::1"
@@ -32,7 +32,7 @@ resource "cloudflare_record" "vps_ipv6" {
   ttl     = 1
 }
 
-resource "cloudflare_record" "auth" {
+resource "cloudflare_dns_record" "auth" {
   zone_id = "${var.zone_id}"
   name    = "auth"
   content = "vps.ethanbrews.me"
@@ -42,7 +42,7 @@ resource "cloudflare_record" "auth" {
   ttl     = 1
 }
 
-resource "cloudflare_record" "headscale" {
+resource "cloudflare_dns_record" "headscale" {
   zone_id = "${var.zone_id}"
   name    = "vpn"
   content = "vps.ethanbrews.me"
@@ -52,7 +52,7 @@ resource "cloudflare_record" "headscale" {
   ttl     = 1
 }
 
-resource "cloudflare_record" "files" {
+resource "cloudflare_dns_record" "files" {
   zone_id = "${var.zone_id}"
   name    = "files"
   content = "vps.ethanbrews.me"
@@ -62,7 +62,7 @@ resource "cloudflare_record" "files" {
   ttl     = 1
 }
 
-resource "cloudflare_record" "mail-webhook" {
+resource "cloudflare_dns_record" "mail-webhook" {
   zone_id = "${var.zone_id}"
   name    = "mail-webhook"
   content = "vps.ethanbrews.me"
@@ -74,7 +74,7 @@ resource "cloudflare_record" "mail-webhook" {
 
 // Mail
 
-resource "cloudflare_record" "mail" {
+resource "cloudflare_dns_record" "mail" {
   zone_id = "${var.zone_id}"
   name    = "mail"
   content = "witcher.mxrouting.net"
@@ -84,7 +84,7 @@ resource "cloudflare_record" "mail" {
   ttl     = 1
 }
 
-resource "cloudflare_record" "caldav" {
+resource "cloudflare_dns_record" "caldav" {
   zone_id = "${var.zone_id}"
   name    = "dav"
   content = "vps.ethanbrews.me"
@@ -94,7 +94,7 @@ resource "cloudflare_record" "caldav" {
   ttl     = 1
 }
 
-resource "cloudflare_record" "mxroute_witcher" {
+resource "cloudflare_dns_record" "mxroute_witcher" {
     zone_id  = "${var.zone_id}"
     name     = "ethanbrews.me"
     content  = "witcher.mxrouting.net"
@@ -105,7 +105,7 @@ resource "cloudflare_record" "mxroute_witcher" {
     priority = 10
 }
 
-resource "cloudflare_record" "mxroute_witcher_relay" {
+resource "cloudflare_dns_record" "mxroute_witcher_relay" {
     zone_id  = "${var.zone_id}"
     name     = "ethanbrews.me"
     content  = "witcher-relay.mxrouting.net"
@@ -116,7 +116,7 @@ resource "cloudflare_record" "mxroute_witcher_relay" {
     priority = 20
 }
 
-resource "cloudflare_record" "mxroute_webmail" {
+resource "cloudflare_dns_record" "mxroute_webmail" {
     zone_id  = "${var.zone_id}"
     name     = "webmail.ethanbrews.me"
     content  = "webmail-connect.mxroute.com"
@@ -126,7 +126,7 @@ resource "cloudflare_record" "mxroute_webmail" {
     ttl      = 1
 }
 
-resource "cloudflare_record" "mxroute_verify" {
+resource "cloudflare_dns_record" "mxroute_verify" {
     zone_id = "${var.zone_id}"
     name    = "_da-verify-0a4c2b0ff462e427fd6f227c5e5f9151"
     content = "domain-verified"
@@ -136,7 +136,7 @@ resource "cloudflare_record" "mxroute_verify" {
     ttl     = 1
 }
 
-resource "cloudflare_record" "mxroute_spf" {
+resource "cloudflare_dns_record" "mxroute_spf" {
     zone_id = "${var.zone_id}"
     name    = "ethanbrews.me"
     content = "v=spf1 include:mxroute.com -all"
@@ -146,7 +146,7 @@ resource "cloudflare_record" "mxroute_spf" {
     ttl     = 1
 }
 
-resource "cloudflare_record" "mxroute_dkim" {
+resource "cloudflare_dns_record" "mxroute_dkim" {
     zone_id = "${var.zone_id}"
     name    = "x._domainkey"
     content = "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAraU/Ah2ckML8COnOf4nnK8gHigJ4iBPs+Y3Fik2zezMFWAqVvaDZM1OofF57OvwSEdmL2ZwhV/7n26X+XbSHDU95YSj8zTwoxCry+FWsdfI9qUpOFbtr2hmcEYkNHzJ31H2YpzibpFwE/2epFeRjSlAAeHCoqNzDF2u/ZTLs62jiiI6XS+iSxVbS+5MrPK/W6eTXfMdVk/5JQJrVGmY78GsF8pAxDiA70PxtUe4RJDMkmztzOqtOasZgv/SlfGBx8faZML770cRojmeIN/M8LDdFPTmaWiPonGQEvJ4Hmmnyl1qpYbMUK0pzZSozO1JJDqZNwHc/tzzQHfhDEezFxwIDAQAB"
@@ -158,7 +158,7 @@ resource "cloudflare_record" "mxroute_dkim" {
 
 // SMTP2GO
 
-resource "cloudflare_record" "smtp2go_return" {
+resource "cloudflare_dns_record" "smtp2go_return" {
     zone_id = "${var.zone_id}"
     name    = "em782368"
     content = "return.smtp2go.net"
@@ -168,7 +168,7 @@ resource "cloudflare_record" "smtp2go_return" {
     ttl     = 1
 }
 
-resource "cloudflare_record" "smtp2go_dkim" {
+resource "cloudflare_dns_record" "smtp2go_dkim" {
     zone_id = "${var.zone_id}"
     name    = "s782368._domainkey"
     content = "dkim.smtp2go.net"
@@ -180,7 +180,7 @@ resource "cloudflare_record" "smtp2go_dkim" {
 
 // Minecraft server
 
-resource "cloudflare_record" "minecraft" {
+resource "cloudflare_dns_record" "minecraft" {
     zone_id = "${var.zone_id}"
     name    = "mc.ethanbrews.me"
     content = "home.dyason.com"
