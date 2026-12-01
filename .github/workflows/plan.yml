@@ -1,0 +1,54 @@
+name: Terraform Plan
+
+on:
+  pull_request:
+    paths:
+      - infra/**
+      - .github/workflows/plan.yml
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  plan:
+    # A fork's pull request isn't given the secrets
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: infra
+    env:
+      TF_IN_AUTOMATION: true
+      TF_VAR_cloudflare_token: ${{ secrets.CLOUDFLARE_TOKEN }}
+      TF_VAR_zone_id: ${{ secrets.CLOUDFLARE_ETHANBREWS_ME_ZONE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+          terraform_wrapper: false
+
+      - name: Terraform Init
+        run: terraform init -input=false -backend-config="access_key=${{ secrets.STATE_BUCKET_ACCESS_KEY }}" -backend-config="secret_key=${{ secrets.STATE_BUCKET_SECRET_KEY }}"
+
+      - name: Terraform Plan
+        id: plan
+        run: |
+          set -o pipefail
+          terraform plan -input=false -no-color 2>&1 | grep --line-buffered -v ': Refreshing state' | tee "$RUNNER_TEMP/plan.txt"
+
+      - name: Comment
+        if: ${{ !cancelled() && steps.plan.outcome != 'skipped' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "### Terraform plan for ${{ github.event.pull_request.head.sha }}"
+            echo '```'
+            # The comment is public, and unlike the log it doesn't hide secrets
+            sed -e "s/$TF_VAR_zone_id/***/g" -e "s/$TF_VAR_cloudflare_token/***/g" "$RUNNER_TEMP/plan.txt" | head -c 60000
+            echo
+            echo '```'
+          } > "$RUNNER_TEMP/comment.md"
+          gh pr comment ${{ github.event.pull_request.number }} --edit-last --create-if-none --body-file "$RUNNER_TEMP/comment.md"
